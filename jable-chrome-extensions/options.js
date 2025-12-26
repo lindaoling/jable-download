@@ -6,12 +6,13 @@ function serialize(form) {
     return request;
 }
 
-chrome.storage.local.get().then(function(settingsObj) {
+try {
+    const settingsObj = await chrome.storage.local.get();
     document.getElementById('workDir').value = settingsObj.workDir || '';
-}).catch(function(error) {
+} catch (error) {
     console.error('获取存储设置失败:', error);
     document.getElementById('workDir').value = '';
-});
+}
 
 document.getElementById('savebotton').addEventListener('click', function() {
     let settingsfromDom = document.getElementById('settings-from');

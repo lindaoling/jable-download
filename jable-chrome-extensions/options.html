@@ -22,36 +22,24 @@
         }
         
         .login-form {
-            /* padding: auto; */
             margin-top: 30px;
             margin-left: auto;
             margin-right: auto;
             max-width: 500px;
             background: #F7F7F7;
             padding: 25px 15px 25px 10px;
-            /* font: 12px Georgia, "Times New Roman", Times, serif; */
-            /* color: #888; */
-            /* text-shadow: 1px 1px 1px #FFF; */
-            /* border: 1px solid #E4E4E4; */
         }
         
         .input-content {
             text-align: center;
-            /* padding: 20px; */
-            /* width: 100%; */
-            /* margin-top: 30px; */
-            /* height: 120px; */
         }
         
         .input-content input {
-            /* display: block; */
             width: 350px;
             height: 40px;
             border: 1px solid #dad9d6;
             background: #ffffff;
             font-size: 18px;
-            /* padding-left: 10px; */
-            /* padding-right: 10px; */
         }
         
         .input-content input:focus {
@@ -62,16 +50,16 @@
         .enter-btn {
             width: 350px;
             height: 40px;
-            color: #fff;
-            background: #0bc5de;
+            color: #ffffff;
+            background: #056b7f;
             line-height: 40px;
             text-align: center;
-            border: 0px;
+            border: 0;
         }
         
         .enter-btn:hover {
             cursor: pointer;
-            background: #1db5c9;
+            background: #04505f;
         }
     </style>
 </head>
@@ -80,7 +68,7 @@
     <form class="login-form" id="settings-from">
         <div class="input-content">
             <div>
-                <label>下载目录</label>
+                <label for="workDir">下载目录</label>
                 <input type="text" autocomplete="off" placeholder="" id="workDir" name="workDir" value="" />
             </div>
         </div>
@@ -89,6 +77,6 @@
         </div>
     </form>
 </body>
-<script type="text/javascript" src="./options.js"></script>
+<script type="module" src="./options.js"></script>
 
 </html>
