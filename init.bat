@@ -102,5 +102,7 @@ if defined COMMAND_VALUE (
 goto :eof
 
 :end
+@echo.
+set /p "DUMMY=按回车退出"
 endlocal
 exit /b 0
