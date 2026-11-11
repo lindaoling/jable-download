@@ -156,12 +156,10 @@ try {
     }
 }
 
-Write-Host ""
-if ($exitCode -eq 0) {
-    Write-Host "[完成] N_m3u8DL-RE 正常退出" -ForegroundColor Green
-} else {
-    Write-Host ("[结束] N_m3u8DL-RE 退出码: {0}" -f $exitCode) -ForegroundColor Yellow
+if ($exitCode -ne 0) {
+    Exit-WithPause -Code $exitCode -Msg (
+        "[异常] N_m3u8DL-RE 退出码: {0}" -f $exitCode
+    ) -Color Red
 }
 
-Read-Host "按 Enter 关闭" | Out-Null
 exit $exitCode
