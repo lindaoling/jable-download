@@ -1,39 +1,75 @@
-# 说明
-这是一个方便下载jable的小工具
+﻿# N_m3u8DL-RE 协议调用
 
-`jable-chrome-extensions`是chrome 插件
+## 参数
 
-借用了 [N_m3u8DL-CLI](https://github.com/nilaoda/N_m3u8DL-CLI)实现下载`m3u8`，合并成 `mp4`功能
+https://rikacelery.github.io/N_m3u8DL-RE_Command_Generator/?#
 
-`N_m3u8DL-CLI`已经自带`m3u8dl`协议，注册就可使用
+## 协议格式
 
-#### 实现流程
-`注册一个协议` --> `chrome插件生成一个下载链接` --> `调用N_m3u8DL-CLI开始下载`
+协议参数使用重复的 `arg` 查询参数，不使用 JSON 或 Base64：
 
+```text
+m3u8dl://run?arg=<URL 编码后的参数>&arg=<URL 编码后的参数>...
+```
 
-# 安装 
+示例：
 
-`chrome` 地址栏输入：chrome://extensions/
+```text
+m3u8dl://run?arg=https%3A%2F%2Ftest-streams.mux.dev%2Fx36xhzz%2Fx36xhzz.m3u8&arg=--auto-select&arg=-M&arg=mp4
+```
 
-把`jable-chrome-extensions`整个文件拖进去就完成安装
+脚本会按原顺序还原参数，并以参数数组调用程序：
 
-右击 `init.bat`,以管理员身份运行，会向`注册表`添加一个协议注册，（杀毒软件可能会阻止，允许就行）
+```text
+N_m3u8DL-RE.exe https://example.com/a.m3u8 --auto-select -M mp4 --save-dir <下载目录>\m3u8
+```
 
-# 使用
+第一个 `arg` 必须是 HTTP/HTTPS 媒体地址。没有传 `--save-dir` 时，默认保存到当前用户下载目录下的 `m3u8` 文件夹；也可以传入 `--save-dir` 或 `--save-dir=...` 自定义目录。
 
-chrome浏览器中，点击扩展图标 -> 选项，填写默认下载目录，点保存
+## 生成协议 URL
 
-![setting1](img/setting_1.png)
-![setting2](img/setting_2.png)
+每个 CLI 参数都要单独进行 URL 编码：
 
-**如果未设置下载目录，默认下载到 `%USERPROFILE%\Downloads\m3u8dl`，也就是当前用户下载目录** 
+```powershell
+$cliArgs = @(
+    'https://example.com/a.m3u8'
+    '--auto-select'
+    '-M'
+    'mp4'
+    '--thread-count'
+    '16'
+)
 
-**如果下载失败，请设置一个不是C盘的目录，例如：D:\Downloads**
+$query = ($cliArgs | ForEach-Object {
+    'arg=' + [Uri]::EscapeDataString([string]$_)
+}) -join '&'
 
-chrome 打开 https://jable.tv/videos/xx/ 播放页面
+$protocolUrl = "m3u8dl://run?$query"
+$protocolUrl
+```
 
-点击标题后面 `[下载]`,调用下载程序，
+直接打开：
 
-![setting3](img/setting_3.png)
+```powershell
+Start-Process $protocolUrl
+```
 
+中文、空格、引号、`&`、`=` 等字符都交给 `[Uri]::EscapeDataString()` 编码，不要手工拼接未编码的参数。
 
+## 固定示例
+
+```text
+m3u8dl://run?arg=https%3A%2F%2Ftest-streams.mux.dev%2Fx36xhzz%2Fx36xhzz.m3u8&arg=--auto-select&arg=-M&arg=mp4
+```
+
+PowerShell 打开命令：
+
+```powershell
+Start-Process 'm3u8dl://run?arg=https%3A%2F%2Ftest-streams.mux.dev%2Fx36xhzz%2Fx36xhzz.m3u8&arg=--auto-select&arg=-M&arg=mp4'
+```
+
+## 安装与运行
+
+1. 双击 `init.bat`，选择 `[1] 安装协议`。
+2. 使用 `Start-Process` 命令，或将完整协议 URL 粘贴到浏览器地址栏。
+3. 默认下载到当前用户下载目录下的 `m3u8` 文件夹。
