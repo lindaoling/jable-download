@@ -1,42 +1,52 @@
 {
-	"manifest_version": 3,
-	"name": "jable视频下载插件",
-	"version": "0.3",
-	"description": "下载jable.tv",
-	"author": "Halo",
-	"icons":
-	{
-		"16":"./icon_128.png",
-		"48": "./icon_128.png",
-		"128": "./icon_128.png"
-	},
-	"permissions": [
-		"storage"
-	],
-	"host_permissions": [
-		"https://jable.tv/*"
-	],
-	"background": {
-		"service_worker": "background.js"
-	},
-	"content_scripts": 
-	[
-		{
-			"matches": [
-				"https://jable.tv/videos/*/"
-			],
-			"js": ["content.js"]
-		}
-	],
-	"options_ui": {
-		"page": "options.html",
-		"open_in_tab": true
-	},
-	"web_accessible_resources":[
-		{
-			"resources": ["inject.js"],
-			"matches": ["https://jable.tv/*"]
-		}
-	],
-	"homepage_url": "https://www.augety.com"
+    "manifest_version": 3,
+    "name": "jable 视频下载插件",
+    "version": "0.4",
+    "description": "下载 jable.tv 视频",
+    "author": "Halo",
+    "icons": {
+        "16": "icon_128.png",
+        "48": "icon_128.png",
+        "128": "icon_128.png"
+    },
+    "permissions": [
+        "downloads"
+    ],
+    "host_permissions": [
+        "https://jable.tv/*",
+        "https://assets-cdn.jable.tv/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_icon": {
+            "16": "icon_128.png",
+            "48": "icon_128.png",
+            "128": "icon_128.png"
+        },
+        "default_title": "jable 下载"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://jable.tv/videos/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "inject.js"
+            ],
+            "matches": [
+                "https://jable.tv/*"
+            ]
+        }
+    ],
+    "homepage_url": "https://www.augety.com"
 }

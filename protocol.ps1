@@ -87,7 +87,7 @@ if (-not (Test-Path -LiteralPath $exe)) {
 }
 
 # ============================================================
-# 3. 计算保存目录：<下载目录>\m3u8
+# 3. 计算保存目录：<下载目录>\m3u8dl
 # ============================================================
 # 读系统「下载」文件夹真实路径（GUID 方式，兼容用户改过位置）
 $downloads = $null
@@ -102,7 +102,7 @@ if ([string]::IsNullOrWhiteSpace($downloads) -or -not (Test-Path -LiteralPath $d
     $downloads = Join-Path $env:USERPROFILE 'Downloads'
 }
 
-$saveDir = Join-Path $downloads 'm3u8'
+$saveDir = Join-Path $downloads 'm3u8dl'
 
 # 不存在则创建
 if (-not (Test-Path -LiteralPath $saveDir)) {
